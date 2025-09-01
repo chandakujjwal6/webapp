@@ -1,0 +1,29 @@
+{
+  "name": "advanced-weather-app",
+  "version": "1.0.0",
+  "description": "A modern weather application with forecast, maps, and dark mode",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 8080 -o",
+    "dev": "http-server . -p 8080 -o -c-1",
+    "build": "echo 'Build process: No build required for static site'",
+    "deploy": "echo 'Use GitHub Pages, Netlify, or Vercel for deployment'"
+  },
+  "keywords": [
+    "weather",
+    "forecast",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/advanced-weather-app.git"
+  },
+  "homepage": "https://yourusername.github.io/advanced-weather-app"
+}
