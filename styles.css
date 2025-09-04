@@ -13,65 +13,107 @@ body.dark-mode {
     background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
     color: #ecf0f1;
 }
+
+/* Weather display animations */
+@keyframes slideInLeft {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
 /* Top bar for dark mode toggle */
 .top-bar {
     position: relative;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     width: 100%;
 }
+
 .dark-toggle {
-    background: none;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    transition: background 0.3s, box-shadow 0.3s;
-    position: relative;
-}
-.dark-toggle:hover {
-    background: #764ba2;
-    box-shadow: 0 4px 16px rgba(102,126,234,0.15);
-}
-.toggle-icon {
-    font-size: 1.7em;
-    display: inline-block;
-    transition: transform 0.5s cubic-bezier(.68,-0.55,.27,1.55);
-}
-body.dark-mode .toggle-icon {
-    transform: rotate(360deg) scale(1.2);
-    color: #ffe066;
-}
-/* Animation for dark mode feedback */
-#darkModeAnim {
-    position: fixed;
-    top: 20px;
-    right: 60px;
-    z-index: 9999;
-    pointer-events: none;
-}
-.dark-anim {
-    background: rgba(44,62,80,0.95);
-    color: #ffe066;
-    padding: 18px 32px;
-    border-radius: 30px;
-    font-size: 1.3em;
-    box-shadow: 0 6px 24px rgba(44,62,80,0.18);
     display: flex;
     align-items: center;
-    gap: 16px;
-    animation: fadeInOut 1.8s ease;
+    justify-content: center;
+    width: 50px;
+    height: 26px;
+    background: #667eea;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    overflow: hidden;
 }
-@keyframes fadeInOut {
-    0% { opacity: 0; transform: translateY(-20px); }
-    10% { opacity: 1; transform: translateY(0); }
-    90% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-20px); }
+
+.dark-toggle:hover {
+    background: #5a6fd8;
 }
+
+.toggle-icon {
+    font-size: 1.1em;
+    color: white;
+    transition: transform 0.3s ease;
+    transform: translateX(-10px);
+}
+
+body.dark-mode .dark-toggle {
+    background: #34495e;
+}
+
+body.dark-mode .dark-toggle:hover {
+    background: #2c3e50;
+}
+
+body.dark-mode .toggle-icon {
+    transform: translateX(8px);
+    color: #ffdd57;
+}
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -133,6 +175,15 @@ button {
 button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+body.dark-mode button {
+    background: linear-gradient(45deg, #34495e, #2c3e50);
+    color: #ecf0f1;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+body.dark-mode button:hover {
+    background: linear-gradient(45deg, #2c3e50, #34495e);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
 }
 .loading {
     display: none;

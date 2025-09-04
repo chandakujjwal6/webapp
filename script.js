@@ -119,17 +119,17 @@ function displayWeather(data) {
     const weatherDiv = document.getElementById('weatherDisplay');
     const iconUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@4x.png`;
     weatherDiv.innerHTML = `
-        <div class="weather-icon">
-            <img src="${iconUrl}" alt="${data.weather[0].description}" style="width: 100px; height: 100px;">
+        <div class="weather-icon" style="animation: slideInLeft 0.8s ease;">
+            <img src="${iconUrl}" alt="${data.weather[0].description}" style="width: 100px; height: 100px; animation: bounceIn 1s ease;">
         </div>
-        <div class="weather-info">
-            <h2>${data.name}, ${data.sys.country}</h2>
-            <p><strong>Temperature:</strong> ${Math.round(data.main.temp)}°C</p>
-            <p><strong>Feels like:</strong> ${Math.round(data.main.feels_like)}°C</p>
-            <p><strong>Weather:</strong> ${data.weather[0].description.charAt(0).toUpperCase() + data.weather[0].description.slice(1)}</p>
-            <p><strong>Humidity:</strong> ${data.main.humidity}%</p>
-            <p><strong>Wind Speed:</strong> ${data.wind.speed} m/s</p>
-            <p><strong>Pressure:</strong> ${data.main.pressure} hPa</p>
+        <div class="weather-info" style="animation: slideInRight 0.8s ease;">
+            <h2 style="animation: fadeInUp 0.6s ease 0.2s both;">${data.name}, ${data.sys.country}</h2>
+            <p style="animation: fadeInUp 0.6s ease 0.4s both;"><strong>Temperature:</strong> ${Math.round(data.main.temp)}°C</p>
+            <p style="animation: fadeInUp 0.6s ease 0.6s both;"><strong>Feels like:</strong> ${Math.round(data.main.feels_like)}°C</p>
+            <p style="animation: fadeInUp 0.6s ease 0.8s both;"><strong>Weather:</strong> ${data.weather[0].description.charAt(0).toUpperCase() + data.weather[0].description.slice(1)}</p>
+            <p style="animation: fadeInUp 0.6s ease 1s both;"><strong>Humidity:</strong> ${data.main.humidity}%</p>
+            <p style="animation: fadeInUp 0.6s ease 1.2s both;"><strong>Wind Speed:</strong> ${data.wind.speed} m/s</p>
+            <p style="animation: fadeInUp 0.6s ease 1.4s both;"><strong>Pressure:</strong> ${data.main.pressure} hPa</p>
         </div>
     `;
     weatherDiv.style.display = 'flex';
@@ -204,8 +204,18 @@ function hideLoading() {
 }
 
 function toggleDarkMode() {
-    document.body.classList.toggle('dark-mode');
+    const body = document.body;
+    const isDark = body.classList.toggle('dark-mode');
+    const toggleIcon = document.querySelector('.toggle-icon');
+
+    if (isDark) {
+        toggleIcon.textContent = '🌙';
+    } else {
+        toggleIcon.textContent = '☀️';
+    }
 }
+
+
 
  // Display history on page load
 displayHistory();
