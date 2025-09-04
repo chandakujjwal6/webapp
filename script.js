@@ -1,9 +1,7 @@
 const apiKey = '1a66956823a24542d4193945d52c4ec6';
 let searchHistory = JSON.parse(localStorage.getItem('weatherHistory')) || [];
 
-function toggleDarkMode() {
-    document.body.classList.toggle('dark');
-}
+// Dark mode logic is now handled in index.html
 
 function getLocation() {
     if (navigator.geolocation) {
@@ -205,5 +203,9 @@ function hideLoading() {
     document.getElementById('loading').style.display = 'none';
 }
 
-// Display history on page load
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+}
+
+ // Display history on page load
 displayHistory();
