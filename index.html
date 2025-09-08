@@ -16,8 +16,12 @@
             <h1>🌦️ Weather Buddy</h1>
             <p class="intro">Hey there! 👋 Welcome to your personal weather companion. Check the weather, plan your day, and have a little fun while you're at it!</p>
             <div class="controls">
-                <input type="text" id="cityInput" placeholder="Type a city...">
-                <button onclick="getWeather()">Show Weather</button>
+                <div class="search-container">
+                    <input type="text" id="locationInput" placeholder="Search for a location..." autocomplete="off">
+                    <div class="search-icon">🔍</div>
+                    <ul id="suggestions" class="suggestions-dropdown"></ul>
+                </div>
+                <button id="showWeatherBtn">Show Weather</button>
                 <button onclick="getLocation()">Use My Location</button>
             </div>
             <div id="loading" class="loading">

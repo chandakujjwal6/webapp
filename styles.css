@@ -66,6 +66,7 @@ body.dark-mode {
 }
 
 
+
 /* Top bar for dark mode toggle */
 .top-bar {
     position: relative;
@@ -143,23 +144,74 @@ body.dark-mode h1 {
     gap: 10px;
     margin-bottom: 30px;
 }
-input {
-    padding: 12px;
+.search-container {
+    position: relative;
     width: 300px;
-    border: 2px solid #ddd;
-    border-radius: 25px;
+}
+.search-container input {
+    padding: 12px 40px 12px 16px;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 24px;
     font-size: 16px;
     transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
-input:focus {
+.search-container input:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+    border-color: #4285f4;
+    box-shadow: 0 2px 6px rgba(66, 133, 244, 0.3);
 }
-body.dark-mode input {
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 18px;
+    pointer-events: none;
+}
+.suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+.suggestions-dropdown li {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+.suggestions-dropdown li:hover {
+    background-color: #f5f5f5;
+}
+.suggestions-dropdown li:last-child {
+    border-bottom: none;
+}
+body.dark-mode .search-container input {
     background: rgba(52, 73, 94, 0.7);
     color: #ecf0f1;
     border-color: #555;
+}
+body.dark-mode .suggestions-dropdown {
+    background: rgba(52, 73, 94, 0.9);
+    border-color: #555;
+}
+body.dark-mode .suggestions-dropdown li {
+    border-color: #666;
+    color: #ecf0f1;
+}
+body.dark-mode .suggestions-dropdown li:hover {
+    background-color: rgba(66, 133, 244, 0.1);
 }
 button {
     padding: 12px 24px;
@@ -308,7 +360,7 @@ body.dark-mode .history-item {
     .weather-icon {
         margin: 0 0 20px 0;
     }
-    input {
+    .search-container {
         width: 100%;
         margin-bottom: 10px;
     }
